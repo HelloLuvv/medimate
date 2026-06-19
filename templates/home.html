@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome to MediMate</h2>
+{% if g.user %}
+    <p>Hello, {{ g.user.u_name }}! Your role is {{ g.user.role.user_typename }}.</p>
+{% else %}
+    <p>Register or login to manage your account, addresses, feedback, and complaints.</p>
+{% endif %}
+<section>
+    <h3>Product Categories</h3>
+    <div class="cards">
+        {% for category in categories %}
+            <div class="card">
+                <h4>{{ category.cat_name }}</h4>
+                <p>{{ category.cat_description }}</p>
+                <small>Added: {{ category.category_added.strftime('%Y-%m-%d') }}</small>
+            </div>
+        {% else %}
+            <p>No categories available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

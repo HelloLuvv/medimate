@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Addresses</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <label>Building Name</label>
+    {{ form.buildingname() }}
+    <label>Street Name</label>
+    {{ form.street_name() }}
+    <label>City</label>
+    {{ form.city_id() }}
+    <label>Pin Code</label>
+    {{ form.pin_code() }}
+    {{ form.submit(class_='primary') }}
+</form>
+<h3>Saved Addresses</h3>
+<ul>
+    {% for address in addresses %}
+        <li>{{ address.buildingname }} {{ address.street_name }} {{ address.city.city_name }}, {{ address.city.state.state_name }} - {{ address.pin_code }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

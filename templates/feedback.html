@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Feedback</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <label>Title</label>
+    {{ form.title() }}
+    <label>Description</label>
+    {{ form.description() }}
+    {{ form.submit(class_='primary') }}
+</form>
+{% endblock %}

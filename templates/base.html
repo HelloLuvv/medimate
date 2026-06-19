@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css" integrity="sha512-kE7z81NZgWwadjoDBQf8kBdvVev1j/gitR7Va540T//u0KF3XQgjgHOBY4RdYyTgsW0EykN/5u3tWVkV0xw5Vg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<header class="sticky">
+    <a href="{{ url_for('home') }}" class="logo">MediMate</a>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        {% if g.user %}
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('address') }}">Addresses</a>
+            <a href="{{ url_for('categories') }}">Categories</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+        <a href="{{ url_for('feedback') }}">Feedback</a>
+        <a href="{{ url_for('complaint') }}">Complaint</a>
+    </nav>
+</header>
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <section>
+            {% for category, message in messages %}
+                <div class="card {{ category }}">{{ message }}</div>
+            {% endfor %}
+            </section>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>© 2026 MediMate Internship Project</p>
+</footer>
+</body>
+</html>

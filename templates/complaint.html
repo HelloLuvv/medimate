@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Complaint</h2>
+<form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <label>Title</label>
+    {{ form.name() }}
+    <label>Details</label>
+    {{ form.detail() }}
+    <label>Photo</label>
+    {{ form.photo() }}
+    {{ form.submit(class_='primary') }}
+</form>
+{% endblock %}

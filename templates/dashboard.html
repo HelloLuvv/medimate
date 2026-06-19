@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid">
+    <div>
+        <h3>Users</h3>
+        <ul>
+            {% for user in users %}
+                <li>{{ user.u_name }} ({{ user.u_email }}) - {{ user.role.user_typename }} - Status: {{ 'Active' if user.u_status == 0 else 'Inactive' }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div>
+        <h3>Feedback</h3>
+        <ul>
+            {% for item in feedbacks %}
+                <li>{{ item.f_title }} by {{ item.user.u_name }} on {{ item.f_on.strftime('%Y-%m-%d') }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div>
+        <h3>Complaints</h3>
+        <ul>
+            {% for item in complaints %}
+                <li>{{ item.c_name }} by {{ item.user.u_name }} on {{ item.c_on.strftime('%Y-%m-%d') }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

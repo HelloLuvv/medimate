@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <label>Name</label>
+    {{ form.name() }}
+    <label>Email</label>
+    {{ form.email() }}
+    <label>Phone</label>
+    {{ form.phone() }}
+    <label>Gender</label>
+    {{ form.gender() }}
+    <label>Role</label>
+    {{ form.role() }}
+    <label>Password</label>
+    {{ form.password() }}
+    {{ form.submit(class_='primary') }}
+</form>
+{% endblock %}
